@@ -1,0 +1,22 @@
+# Системные файлы
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Настройки редактора
+.vscode/
+.idea/
+
+# Логи и временные файлы
+*.log
+*.tmp
+*.temp
+
+# Зависимости и отчёты инструментов проверки (в проекте не используются)
+node_modules/
+test-results/
+playwright-report/
+
+# Переменные окружения
+.env
+.env.*

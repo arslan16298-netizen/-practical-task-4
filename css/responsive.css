@@ -1,0 +1,399 @@
+/*
+  responsive.css — адаптивные стили (подход Mobile First).
+
+  Базовые стили в style.css написаны для телефона (от 320 px).
+  Здесь они расширяются медиазапросами min-width — от меньшего экрана к большему:
+
+    600px  — большой телефон / маленький планшет: две колонки карточек и полей формы
+    768px  — планшет: меню в строку, выноски в hero, обычная таблица характеристик
+    1024px — ноутбук: двухколоночные раскладки, боковой фильтр, «липкие» блоки
+    1440px — широкий экран: контейнер шире (1320 px)
+
+  Файл подключается ПОСЛЕ style.css, поэтому правила здесь
+  переопределяют базовые при той же специфичности.
+*/
+
+/* ---------- 600px: большой телефон, маленький планшет ---------- */
+
+@media (min-width: 600px) {
+  .advantages,
+  .contacts,
+  .directions,
+  .contact-strip,
+  .site-footer__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "audio audio"
+      "peripherals monitors"
+      "power power";
+    grid-auto-rows: 220px;
+  }
+
+  .category-tile__image {
+    height: 62%;
+  }
+
+  /* Форма: поля в две колонки, широкие поля (имя, комментарий) — на всю строку */
+  .order-form__group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .order-form__choices {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .order-form__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  /* Таблица характеристик снова становится обычной таблицей */
+  .spec-table--cards {
+    display: table;
+  }
+
+  .spec-table--cards caption {
+    display: table-caption;
+    padding: 0;
+  }
+
+  .spec-table--cards thead {
+    position: static;
+    display: table-header-group;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+
+  .spec-table--cards tbody {
+    display: table-row-group;
+  }
+
+  .spec-table--cards tr,
+  .spec-table--cards tbody tr {
+    display: table-row;
+    padding: 0;
+  }
+
+  .spec-table--cards th,
+  .spec-table--cards td,
+  .spec-table--cards tbody th,
+  .spec-table--cards tbody td {
+    display: table-cell;
+    padding: 12px var(--space-md);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .spec-table--cards tbody th {
+    width: 42%;
+    font-size: 1rem;
+  }
+
+  .spec-table--cards tbody td {
+    font-weight: 400;
+  }
+
+  .spec-table--cards tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  /* Широкая таблица помещается без прокрутки */
+  .spec-table--wide {
+    min-width: 0;
+  }
+}
+
+/* ---------- 768px: планшет ---------- */
+
+@media (min-width: 768px) {
+  :root {
+    --space-xl: 40px;
+    --space-2xl: 72px;
+    --header-height: 68px;
+  }
+
+  .container {
+    width: min(100% - 2 * var(--space-lg), var(--container-width));
+  }
+
+  /* Меню снова в одну строку рядом с логотипом, кнопка-«бургер» не нужна */
+  .site-header__inner {
+    flex-wrap: nowrap;
+    gap: var(--space-lg);
+  }
+
+  .site-nav,
+  .js .site-nav {
+    display: block;
+    order: 0;
+    width: auto;
+    overflow: visible;
+    padding: 0;
+    animation: none;
+  }
+
+  .site-nav__list,
+  .js .site-nav__list {
+    flex-direction: row;
+    gap: var(--space-xs);
+    padding: 0;
+    border: 0;
+  }
+
+  .js .nav-toggle,
+  .site-nav__item--phone,
+  .js .site-nav__item--phone {
+    display: none;
+  }
+
+  .site-nav__link {
+    padding: 8px 12px;
+  }
+
+  .hero__visual {
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+  .hero__callout {
+    display: block;
+  }
+
+  .contact-strip {
+    padding: var(--space-xl);
+  }
+
+  .order-form {
+    padding: var(--space-xl);
+  }
+
+  .callback {
+    padding: var(--space-xl);
+  }
+
+  .product-detail__gallery {
+    padding: var(--space-xl);
+  }
+
+  .modal__inner {
+    padding: var(--space-xl);
+  }
+
+  .to-top {
+    right: var(--space-lg);
+    bottom: var(--space-lg);
+  }
+
+  /* Форма обратной связи: описание слева, форма справа */
+  .feedback {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+  }
+}
+
+/* ---------- 1024px: ноутбук и небольшой desktop ---------- */
+
+@media (min-width: 1024px) {
+  .site-header__phone {
+    display: block;
+  }
+
+  /* Двухколоночные раскладки */
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  }
+
+  .product-detail__top {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  .product-detail__info,
+  .product-page__aside {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+
+  .order-layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+
+  .advantages {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .reviews,
+  .contacts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .contact-strip {
+    grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr));
+  }
+
+  .site-footer__inner {
+    grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  }
+
+  /* Сложная раскладка разделов на grid-template-areas */
+  .categories {
+    grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "audio peripherals monitors"
+      "audio power monitors";
+    grid-template-rows: repeat(2, 240px);
+    grid-auto-rows: auto;
+  }
+
+  .category-tile__image {
+    width: 55%;
+    height: auto;
+  }
+
+  .category-tile--audio .category-tile__image {
+    right: var(--space-lg);
+    width: 78%;
+  }
+
+  .category-tile--monitors .category-tile__image {
+    width: 85%;
+  }
+
+  /* Каталог: боковой фильтр слева, карточки справа */
+  .catalog {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: var(--space-xl);
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+
+  .filters {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-md));
+    padding: var(--space-lg);
+  }
+
+  .filters__group {
+    margin-bottom: var(--space-lg);
+  }
+
+  /* Категории снова вертикальным списком */
+  .filters__group:first-child {
+    display: block;
+  }
+
+  .filters__group:first-child .filters__option {
+    min-height: 0;
+    padding: 5px 0;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .filters__group:first-child .filters__option:has(input:checked) {
+    background-color: transparent;
+  }
+
+  .filters__group:first-child .filters__count {
+    margin-left: auto;
+  }
+
+  .filters__option {
+    min-height: 0;
+  }
+
+  .order-steps {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-md));
+  }
+}
+
+/* ---------- 1440px: широкий экран ---------- */
+
+@media (min-width: 1440px) {
+  :root {
+    --container-width: 1320px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+
+  .hero {
+    padding-top: var(--space-2xl);
+  }
+}
+
+/* ---------- КР №4: интерактивные элементы ---------- */
+
+@media (min-width: 430px) {
+  .nav-toggle__text {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+}
+
+@media (min-width: 600px) {
+  .catalog-toolbar {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  /* Строка корзины в одну линию: картинка, название, количество, сумма, удалить */
+  .cart-item {
+    grid-template-columns: 96px minmax(0, 1fr) auto 120px auto;
+    grid-template-areas: "image info quantity sum remove";
+  }
+
+  .buy-box {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+@media (min-width: 768px) {
+  .cart-link__text {
+    display: inline;
+  }
+
+  .cart-link {
+    padding: 0 14px;
+  }
+
+  .toasts {
+    left: auto;
+    right: var(--space-lg);
+    bottom: calc(var(--space-lg) + 60px);
+    align-items: flex-end;
+    transform: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-header__actions {
+    margin-left: 0;
+  }
+
+  .cart-layout {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+
+  .cart-summary {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-md));
+  }
+}
