@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Корзина — Разъём</title>
+  <meta name="description" content="Корзина магазина «Разъём»: количество товаров, промокод, стоимость доставки и итоговая сумма.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <!-- Класс js включает мобильное меню; тема применяется до отрисовки, чтобы страница не «мигала» -->
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      const theme = JSON.parse(localStorage.getItem('razyom-theme'));
+      if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch {}
+  </script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/modal.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="site-header__inner container">
+      <a class="site-header__logo logo" href="index.html" aria-label="Разъём, на главную">
+        <img class="logo__mark" src="images/logo.svg" alt="" width="30" height="30">
+        <span class="logo__text">Разъём</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__icon" aria-hidden="true"></span>
+        <span class="nav-toggle__text">Меню</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основное меню">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Оформить заказ</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item site-nav__item--phone"><a class="site-nav__link" href="tel:+74950000000">Позвонить: +7&nbsp;(495)&nbsp;000&#8209;00&#8209;00</a></li>
+        </ul>
+      </nav>
+
+      <a class="site-header__phone" href="tel:+74950000000">+7&nbsp;(495)&nbsp;000&#8209;00&#8209;00</a>
+
+      <div class="site-header__actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+          <span class="theme-toggle__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></span>
+          <span class="visually-hidden">Тёмная тема</span>
+        </button>
+        <a class="cart-link" href="cart.html" aria-label="Корзина">
+          <svg class="cart-link__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></svg>
+          <span class="cart-link__text">Корзина</span>
+          <span class="cart-link__count" data-cart-count>0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Корзина">
+        <ol class="breadcrumbs__list">
+          <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="index.html">Главная</a></li>
+          <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="catalog.html">Каталог</a></li>
+          <li class="breadcrumbs__item" aria-current="page">Корзина</li>
+        </ol>
+      </nav>
+
+      <header class="page-header">
+        <h1 class="page-header__title" id="cart-title" tabindex="-1">Корзина</h1>
+        <p class="page-header__lead">Проверьте товары и количество, примените промокод и переходите к оформлению.</p>
+      </header>
+
+      <noscript><p class="notice">Корзина работает с помощью JavaScript. Включите его в браузере.</p></noscript>
+
+      <div class="catalog-empty" id="cart-empty" hidden>
+        <p class="catalog-empty__icon" aria-hidden="true">🛒</p>
+        <h2 class="catalog-empty__title">В корзине пока пусто</h2>
+        <p class="catalog-empty__text">Добавьте товары кнопкой «В корзину» в каталоге или на странице товара.</p>
+        <div class="button-group">
+          <a class="button" href="catalog.html">Перейти в каталог</a>
+          <a class="button button--secondary" href="index.html#popular">Популярные товары</a>
+        </div>
+      </div>
+
+      <div class="cart-layout" id="cart-content" hidden>
+        <section aria-labelledby="cart-list-title">
+          <h2 class="visually-hidden" id="cart-list-title">Товары в корзине</h2>
+          <ul class="cart-list" id="cart-list"></ul>
+        </section>
+
+        <aside class="cart-summary" aria-labelledby="cart-summary-title">
+          <h2 class="cart-summary__title" id="cart-summary-title">Итого</h2>
+          <dl class="cart-summary__rows">
+            <div class="cart-summary__row">
+              <dt id="cart-count-label">Товары</dt>
+              <dd id="cart-subtotal">0 ₽</dd>
+            </div>
+            <div class="cart-summary__row">
+              <dt>Скидка по промокоду</dt>
+              <dd id="cart-discount">0 ₽</dd>
+            </div>
+            <div class="cart-summary__row">
+              <dt>Доставка курьером</dt>
+              <dd id="cart-delivery">0 ₽</dd>
+            </div>
+            <div class="cart-summary__row cart-summary__row--total">
+              <dt>К оплате</dt>
+              <dd id="cart-total" aria-live="polite">0 ₽</dd>
+            </div>
+          </dl>
+          <p class="cart-summary__hint" id="cart-delivery-hint"></p>
+
+          <form class="promo" id="promo-form" aria-label="Промокод">
+            <label class="order-form__label" for="promo-input">Промокод</label>
+            <div class="promo__row">
+              <input class="order-form__input" type="text" id="promo-input" name="promo" autocomplete="off" placeholder="RAZYOM10" aria-describedby="promo-message">
+              <button class="button button--secondary" type="submit">Применить</button>
+            </div>
+            <p class="form-message-inline" id="promo-message" role="status"></p>
+          </form>
+
+          <div class="cart-summary__actions">
+            <a class="button button--block" href="order.html">Оформить заказ</a>
+            <button class="button button--secondary button--small button--block" type="button" id="cart-clear">Очистить корзину</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner container">
+      <div class="site-footer__brand">
+        <a class="logo" href="index.html" aria-label="Разъём, на главную">
+          <img class="logo__mark" src="images/logo.svg" alt="" width="30" height="30">
+          <span class="logo__text">Разъём</span>
+        </a>
+        <p class="site-footer__about">Электроника и компьютерные аксессуары, которые мы проверили перед продажей.</p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Страницы сайта">
+        <h2 class="site-footer__title">Страницы</h2>
+        <ul class="site-footer__list">
+          <li><a class="site-footer__link" href="index.html">Главная</a></li>
+          <li><a class="site-footer__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-footer__link" href="product.html?id=1">Товар недели</a></li>
+          <li><a class="site-footer__link" href="cart.html">Корзина</a></li>
+          <li><a class="site-footer__link" href="order.html">Оформить заказ</a></li>
+          <li><a class="site-footer__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <nav class="site-footer__nav" aria-label="Разделы главной страницы">
+        <h2 class="site-footer__title">На главной</h2>
+        <ul class="site-footer__list">
+          <li><a class="site-footer__link" href="index.html#advantages">Преимущества</a></li>
+          <li><a class="site-footer__link" href="index.html#popular">Популярные товары</a></li>
+          <li><a class="site-footer__link" href="index.html#reviews">Отзывы</a></li>
+          <li><a class="site-footer__link" href="index.html#faq">Вопросы и ответы</a></li>
+          <li><a class="site-footer__link" href="index.html#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="site-footer__title">Связаться</h2>
+        <address class="site-footer__address">
+          <a href="tel:+74950000000">+7&nbsp;(495)&nbsp;000&#8209;00&#8209;00</a>
+          <a href="mailto:hello@razyom.example">hello@razyom.example</a>
+          <span>Москва, ул. Примерная, 1</span>
+        </address>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom container">
+      <p>© 2026 «Разъём». Учебный проект: контрольная работа №4, Ахметгалиев А. А., ЭФБО-17-25. Магазин вымышленный, заказы не обрабатываются.</p>
+    </div>
+  </footer>
+
+  <a class="to-top" href="#top">↑ Наверх</a>
+
+</body>
+</html>
